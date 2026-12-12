@@ -1,6 +1,46 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-05
+
+Complete SDR Remote ID Location/Vector reception
+
+### Fixed
+
+- Fixed USRP B210 and HackRF Bluetooth LE Receive Actions ignoring Remote ID Location/Vector messages, enabling Target positioning and movement updates on the Tactical Map.
+
+## 2026-12-02
+
+Fix circular imports and configurable log file handling
+
+### Fixed
+
+- Fixed a circular import between fissure.utils and fissure.comms by deferring the communications import until TAK message dispatch.
+- Fixed Dashboard Log tab refresh, session log exports, and Sensor Node Activity log retrieval using a hardcoded log filename instead of the active logging configuration, with graceful handling of unavailable log files.
+
+## 2026-12-02
+
+Add Drone Remote ID detection, simulation, and hardware workflows
+
+### Added
+
+- Added the Drone Remote ID plugin with synthetic observation generation, recorded-data replay, live Wi-Fi and Bluetooth reception, and hardware-specific transmit and receive Actions.
+- Added OpenDroneID decoding for Wi-Fi Beacon PCAP/PCAPNG replay and live observations, using a persistent, locally compiled C decoder that survives plugin updates.
+- Added Wi-Fi Beacon Receive using FISSURE's established monitor-mode and Airodump-ng workflow, with hardware-aware adapter selection and managed packet capture.
+- Added Bluetooth Receive through standard BlueZ controllers, including virtual `hciN` adapters such as a Catnip/CatSniffer bridge without making that hardware a plugin dependency.
+- Added BLE 1M Basic ID IQ generation with SigMF and validation Artifacts, USRP B210 and HackRF transmit/receive Actions, and a B210 loopback Action.
+- Added synthetic Wi-Fi Beacon transmission using configurable Beacon parameters and separate Wi-Fi adapters for transmit and receive.
+- Added Basic ID and Location/Vector transmission over BLE and Wi-Fi, with static, straight-line, circular, and waypoint trajectories for simulated drone movement.
+- Added Drone Remote ID reporting to FISSURE Detections and Targets, including identity association, throttled position updates, and Tactical Map movement from broadcast self-reported coordinates.
+- Added observation, track, and diagnostic Artifacts with JSONL/CSV records and summaries for decoding, transmission, capture, and SDR streaming.
+- Added automated tests covering Remote ID encoding and decoding, BLE waveforms, replay and reporting, Action lifecycles, adapter allocation, and trajectory generation.
+- Added a Drone Remote ID installer category with OpenDroneID Core C compilation, persistent decoder installation, Wi-Fi dependencies, and an isolated dump3411 Bluetooth environment for supported Ubuntu versions.
+
+### Fixed
+
+- Fixed Tactical Detections with explicitly unavailable geolocation being omitted from the Dashboard, while preserving existing map and CoT location requirements without inventing coordinates.
+- Fixed failed Actions incorrectly displaying Sensor Nodes as active in Tactical and TAK while preserving their Error status until the next Action starts.
+
 ## 2026-11-15
 
 Unify concurrent Action lifecycle management

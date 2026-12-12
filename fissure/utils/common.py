@@ -94,7 +94,7 @@ def init_logging():
     for handler in config["handlers"]:
         handler_info = config["handlers"][handler]
         if handler_info.get("filename") is not None:
-            logfile = os.path.join(FISSURE_ROOT, handler_info.get("filename"))
+            logfile = _resolve_log_filename(handler_info.get("filename"))
             config["handlers"][handler]["filename"] = logfile
 
     # Set Logging Config
@@ -104,6 +104,24 @@ def init_logging():
     # for name, logger in logging.Logger.manager.loggerDict.items():
     #     if isinstance(logger, logging.Logger):
     #         print(f"Logger: {name}, Handlers: {logger.handlers}, Propagate: {logger.propagate}")
+
+
+def _resolve_log_filename(filename: str) -> str:
+    """Resolve a handler filename the same way init_logging() does."""
+    return os.path.join(FISSURE_ROOT, filename)
+
+
+def get_log_file_path(logger_name: str = "fissure") -> Optional[str]:
+    """Return the active log file for a logger, or None if it has no file handler."""
+    logger = logging.getLogger(logger_name)
+    while logger is not None:
+        for handler in logger.handlers:
+            if isinstance(handler, logging.FileHandler):
+                return handler.baseFilename
+        if not logger.propagate:
+            break
+        logger = logger.parent
+    return None
 
 
 def get_logger(source: str) -> logging.Logger:
