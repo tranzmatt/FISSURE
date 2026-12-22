@@ -1,6 +1,59 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-22
+
+Align Dashboard Help with the updated documentation
+
+### Added
+
+- Added a direct link to the FISSURE development YouTube channel in the Dashboard Help menu.
+- Added a Targets & Actions workflow figure to the README, illustrating Target-centered cyber workflows, distributed Action execution, shared results, and evolving Target context.
+
+### Changed
+
+- Simplified the Dashboard Help menu around the eight documentation sections and full offline manual, removing obsolete menu items and the outdated capabilities briefing link.
+- Renamed the existing YouTube menu item to AIS YouTube to distinguish it from the FISSURE development channel.
+- Reorganized the README to improve the presentation of intended audiences, capabilities, deployment options, and educational resources, and added direct links to the December 2026 RF and Cyber Mission Capabilities briefing and third-party software acknowledgments.
+
+### Fixed
+
+- Updated the Credits link to point to the current third-party acknowledgments section of the offline manual.
+
+## 2026-12-21
+
+Overhaul FISSURE documentation and developer guidance
+
+### Added
+
+- Added detailed implementation references and a source-code index to help developers and AI assistants locate and understand framework functionality.
+
+### Changed
+
+- Rebuilt the Read the Docs manual around the current FISSURE architecture, installation procedures, Dashboard workflows, Plugins, Actions, Operations, hardware integrations, and development practices.
+- Regenerated the offline HTML manual to reflect the updated documentation.
+- Refreshed the README documentation section with new navigation icons, direct chapter links, and an announcement of the expanded manual.
+- Integrated the new documentation into AGENTS.md guidance for contributors and AI-assisted development.
+
+### Fixed
+
+- Corrected architectural and Protocol Discovery AI guidance to reflect current component boundaries and analysis capabilities.
+
+## 2026-12-18
+
+Refresh README and add cyber capabilities briefing
+
+### Added
+
+- Added the December 2026 FISSURE RF and Cyber Mission Capabilities briefing with a clickable cover preview in the README.
+- Added illustrated README sections covering the Plugin, Action, and Operation architecture, multi-sensor integration and geolocation, and potential RF and cyber application areas.
+
+### Changed
+
+- Refreshed the README banner and header to align with updated visual branding.
+- Updated the README introduction to emphasize RF and cyber experimentation, automation, and distributed operations.
+- Expanded the Developing with AI section with a capability development lifecycle figure and emphasis on engineering review, testing, and hardware validation.
+
 ## 2026-12-05
 
 Complete SDR Remote ID Location/Vector reception
